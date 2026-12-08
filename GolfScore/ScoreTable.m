@@ -218,7 +218,7 @@ AppDelegate *appSDelegate;
         statsLabel.layer.borderColor = [UIColor whiteColor].CGColor;
         statsLabel.layer.borderWidth = 1.0;
         
-        NSLog(@"---+++ Course Handicap %i", courseHandicap);
+        // NSLog(@"---+++ Course Handicap %i", courseHandicap);
        // NSLog(@"---+++ Eagles:%i, Birdies:%i, Pars:%i, Bogies:%i, DblBogies:%i", eagles, birdies, pars, bogies, doubleBogies);
     //[NSString stringWithFormat:@"Gross:%i, AdjGross: %i Handicap:%i \n Nett:%i Adjnett:%i", gross, adjGross, handicapAccum, gross - handicapAccum, adjGross - handicapAccum];
     } else if (indexPath.row == 23){   // Save

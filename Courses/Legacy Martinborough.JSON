@@ -1,0 +1,637 @@
+{
+  "Holes": [
+    {
+      "Number": 1,
+      "Long": 175.47528399999999,
+      "Title": "The Gums",
+      "Lat": -41.231405000000002,
+      "Divisions": [
+        [
+          {
+            "Par": 5,
+            "Length": 422,
+            "Stroke": 13
+          },
+          {
+            "Par": 5,
+            "Length": 422,
+            "Stroke": 13
+          }
+        ],
+        [
+          {
+            "Par": 5,
+            "Length": 421,
+            "Stroke": 5
+          },
+          {
+            "Par": 5,
+            "Length": 421,
+            "Stroke": 5
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 2,
+      "Long": 175.480222,
+      "Title": "Long View",
+      "Lat": -41.228718000000001,
+      "Divisions": [
+        [
+          {
+            "Par": 5,
+            "Length": 479,
+            "Stroke": 5
+          },
+          {
+            "Par": 5,
+            "Length": 479,
+            "Stroke": 5
+          }
+        ],
+        [
+          {
+            "Par": 5,
+            "Length": 408,
+            "Stroke": 11
+          },
+          {
+            "Par": 5,
+            "Length": 408,
+            "Stroke": 11
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 3,
+      "Long": 175.47733500000001,
+      "Title": "Boomerang",
+      "Lat": -41.226906,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 343,
+            "Stroke": 3
+          },
+          {
+            "Par": 4,
+            "Length": 343,
+            "Stroke": 3
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 340,
+            "Stroke": 1
+          },
+          {
+            "Par": 4,
+            "Length": 340,
+            "Stroke": 1
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 4,
+      "Long": 175.478566,
+      "Title": "Waiuru",
+      "Lat": -41.228881999999999,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 318,
+            "Stroke": 11
+          },
+          {
+            "Par": 4,
+            "Length": 318,
+            "Stroke": 11
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 244,
+            "Stroke": 15
+          },
+          {
+            "Par": 4,
+            "Length": 244,
+            "Stroke": 15
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 5,
+      "Long": 175.47556499999999,
+      "Title": "Bull Hill",
+      "Lat": -41.230930999999998,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 340,
+            "Stroke": 1
+          },
+          {
+            "Par": 4,
+            "Length": 340,
+            "Stroke": 1
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 244,
+            "Stroke": 7
+          },
+          {
+            "Par": 4,
+            "Length": 244,
+            "Stroke": 15
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 6,
+      "Long": 175.47610299999999,
+      "Title": "Three Oaks",
+      "Lat": -41.230044999999997,
+      "Divisions": [
+        [
+          {
+            "Par": 3,
+            "Length": 113,
+            "Stroke": 17
+          },
+          {
+            "Par": 3,
+            "Length": 113,
+            "Stroke": 17
+          }
+        ],
+        [
+          {
+            "Par": 3,
+            "Length": 113,
+            "Stroke": 18
+          },
+          {
+            "Par": 3,
+            "Length": 113,
+            "Stroke": 18
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 7,
+      "Long": 175.47292899999999,
+      "Title": "Martins",
+      "Lat": -41.228855000000003,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 308,
+            "Stroke": 9
+          },
+          {
+            "Par": 4,
+            "Length": 308,
+            "Stroke": 9
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 304,
+            "Stroke": 6
+          },
+          {
+            "Par": 4,
+            "Length": 304,
+            "Stroke": 6
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 8,
+      "Long": 175.471913,
+      "Title": "The Glade",
+      "Lat": -41.228487000000001,
+      "Divisions": [
+        [
+          {
+            "Par": 3,
+            "Length": 118,
+            "Stroke": 15
+          },
+          {
+            "Par": 3,
+            "Length": 118,
+            "Stroke": 15
+          }
+        ],
+        [
+          {
+            "Par": 3,
+            "Length": 119,
+            "Stroke": 17
+          },
+          {
+            "Par": 3,
+            "Length": 119,
+            "Stroke": 17
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 9,
+      "Long": 175.47453400000001,
+      "Title": "Clubhouse",
+      "Lat": -41.225684000000001,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 330,
+            "Stroke": 7
+          },
+          {
+            "Par": 4,
+            "Length": 330,
+            "Stroke": 7
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 321,
+            "Stroke": 3
+          },
+          {
+            "Par": 4,
+            "Length": 321,
+            "Stroke": 3
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 10,
+      "Long": 175.471733,
+      "Title": "Ruffan Glen",
+      "Lat": -41.227589000000002,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 326,
+            "Stroke": 4
+          },
+          {
+            "Par": 4,
+            "Length": 326,
+            "Stroke": 4
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 314,
+            "Stroke": 2
+          },
+          {
+            "Par": 4,
+            "Length": 314,
+            "Stroke": 2
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 11,
+      "Long": 175.47401400000001,
+      "Title": "Rotten Row",
+      "Lat": -41.225338000000001,
+      "Divisions": [
+        [
+          {
+            "Par": 5,
+            "Length": 393,
+            "Stroke": 18
+          },
+          {
+            "Par": 5,
+            "Length": 393,
+            "Stroke": 18
+          }
+        ],
+        [
+          {
+            "Par": 5,
+            "Length": 369,
+            "Stroke": 10
+          },
+          {
+            "Par": 5,
+            "Length": 369,
+            "Stroke": 10
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 12,
+      "Long": 175.47546299999999,
+      "Title": "Hinakura",
+      "Lat": -41.22587,
+      "Divisions": [
+        [
+          {
+            "Par": 3,
+            "Length": 187,
+            "Stroke": 2
+          },
+          {
+            "Par": 3,
+            "Length": 187,
+            "Stroke": 2
+          }
+        ],
+        [
+          {
+            "Par": 3,
+            "Length": 142,
+            "Stroke": 14
+          },
+          {
+            "Par": 3,
+            "Length": 142,
+            "Stroke": 14
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 13,
+      "Long": 175.47363799999999,
+      "Title": "The Terrace",
+      "Lat": -41.228619999999999,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 344,
+            "Stroke": 8
+          },
+          {
+            "Par": 4,
+            "Length": 344,
+            "Stroke": 8
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 422,
+            "Stroke": 9
+          },
+          {
+            "Par": 5,
+            "Length": 422,
+            "Stroke": 13
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 14,
+      "Long": 175.475705,
+      "Title": "Oasis",
+      "Lat": -41.226846999999999,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 285,
+            "Stroke": 10
+          },
+          {
+            "Par": 4,
+            "Length": 285,
+            "Stroke": 10
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 285,
+            "Stroke": 4
+          },
+          {
+            "Par": 4,
+            "Length": 285,
+            "Stroke": 4
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 15,
+      "Long": 175.47477799999999,
+      "Title": "Tote",
+      "Lat": -41.229011999999997,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 294,
+            "Stroke": 12
+          },
+          {
+            "Par": 4,
+            "Length": 294,
+            "Stroke": 12
+          }
+        ],
+        [
+          {
+            "Par": 4,
+            "Length": 264,
+            "Stroke": 12
+          },
+          {
+            "Par": 4,
+            "Length": 264,
+            "Stroke": 12
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 16,
+      "Long": 175.47601599999999,
+      "Title": "Tablelands",
+      "Lat": -41.229697999999999,
+      "Divisions": [
+        [
+          {
+            "Par": 3,
+            "Length": 139,
+            "Stroke": 16
+          },
+          {
+            "Par": 3,
+            "Length": 139,
+            "Stroke": 16
+          }
+        ],
+        [
+          {
+            "Par": 3,
+            "Length": 138,
+            "Stroke": 16
+          },
+          {
+            "Par": 3,
+            "Length": 138,
+            "Stroke": 16
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 17,
+      "Long": 175.47599299999999,
+      "Title": "The Hook",
+      "Lat": -41.226233999999998,
+      "Divisions": [
+        [
+          {
+            "Par": 5,
+            "Length": 438,
+            "Stroke": 14
+          },
+          {
+            "Par": 5,
+            "Length": 438,
+            "Stroke": 14
+          }
+        ],
+        [
+          {
+            "Par": 5,
+            "Length": 422,
+            "Stroke": 8
+          },
+          {
+            "Par": 5,
+            "Length": 422,
+            "Stroke": 13
+          }
+        ]
+      ]
+    },
+    {
+      "Number": 18,
+      "Long": 175.472418,
+      "Title": "Ingleside",
+      "Lat": -41.228112000000003,
+      "Divisions": [
+        [
+          {
+            "Par": 4,
+            "Length": 369,
+            "Stroke": 6
+          },
+          {
+            "Par": 4,
+            "Length": 369,
+            "Stroke": 6
+          }
+        ],
+        [
+          {
+            "Par": 5,
+            "Length": 368,
+            "Stroke": 13
+          },
+          {
+            "Par": 5,
+            "Length": 368,
+            "Stroke": 13
+          }
+        ]
+      ]
+    }
+  ],
+  "Name": "Martinborough",
+  "Divisions": [
+    {
+      "Title": "Men",
+      "Tees": [
+        {
+          "Slope": 119,
+          "NZCR": 69.2,
+          "TeeColor": [
+            1,
+            1,
+            1
+          ],
+          "Title": "White",
+          "Par": 72
+        },
+        {
+          "Slope": 111,
+          "NZCR": 67,
+          "TeeColor": [
+            1,
+            1,
+            0
+          ],
+          "Title": "Yellow",
+          "Par": 69
+        }
+      ]
+    },
+    {
+      "Title": "Women",
+      "Tees": [
+        {
+          "Slope": 123,
+          "NZCR": 72.300003051757812,
+          "TeeColor": [
+            1,
+            1,
+            0
+          ],
+          "Title": "Yellow",
+          "Par": 73
+        },
+        {
+          "Slope": 128,
+          "NZCR": 75.3,
+          "TeeColor": [
+            1,
+            1,
+            1
+          ],
+          "Title": "White",
+          "Par": 72
+        }
+      ]
+    }
+  ]
+}

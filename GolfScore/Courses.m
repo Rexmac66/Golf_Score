@@ -222,16 +222,22 @@ NSString *revertCourseName; // keep name for delete or cancel
     switch (pickerView.tag) {
         case 0:                 // 0 = Men / 1 = Women / 2 = Slope / 3 = NZCRInt / 4 = NZCRFrac / Par
             pickedCourseDivision = row;
-            teesInDivision = [[[[appCDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedCourseDivision] objectForKey:@"Tees"] count] ;
-            [teesPicker reloadAllComponents];
             pickedTees = 0;
             [teesPicker selectRow:0 inComponent:0 animated:YES];
+            teesInDivision = [[[[appCDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedCourseDivision] objectForKey:@"Tees"] count] ;
+            [teesPicker reloadAllComponents];
+            NSLog(@"---+++ Picked course division: %lu Number of Tees: %li", pickedCourseDivision, teesInDivision);
+           // [teesPicker selectRow:0 inComponent:0 animated:YES];
             [self getCurrentSlopeForDivisionAndTees];
             [self getNZCRForDivisionAndTees];
             [self getPar];
             break;
         case 1:                 // tees white/yellow
+            teesInDivision = [[[[appCDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedCourseDivision] objectForKey:@"Tees"] count] ;
+            [teesPicker reloadAllComponents];
             pickedTees = row;
+            NSLog(@"---+++ Tees picked for course division: %lu : %li", pickedCourseDivision, (long)(unsigned long)row);
+            //[teesPicker selectRow:0 inComponent:0 animated:YES];
             [self getCurrentSlopeForDivisionAndTees];
             [self getNZCRForDivisionAndTees];
             [self getPar];
@@ -265,7 +271,7 @@ NSString *revertCourseName; // keep name for delete or cancel
     int parTotal = 0;
     for (int i=0; i < 18; i++)
     {
-       // NSLog(@"---+++ Tee List:\n%@",[[[[[[appCDelegate.courseData objectForKey:@"Holes"]objectAtIndex:i]objectForKey:@"Divisions"]objectAtIndex:pickedCourseDivision]objectAtIndex:pickedTees]objectForKey:@"Par"] );
+        NSLog(@"---+++ Tee List: %@",[[[[[[appCDelegate.courseData objectForKey:@"Holes"]objectAtIndex:i]objectForKey:@"Divisions"]objectAtIndex:pickedCourseDivision]objectAtIndex:pickedTees]objectForKey:@"Par"] );
         
         parTotal += [[[[[[[appCDelegate.courseData objectForKey:@"Holes"]
                     objectAtIndex:i]objectForKey:@"Divisions"]
@@ -273,6 +279,7 @@ NSString *revertCourseName; // keep name for delete or cancel
                       objectAtIndex:pickedTees]
                       objectForKey:@"Par"]intValue];
     }
+    NSLog(@"--++ OK");
     pickedPar = [[[[[[appCDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedCourseDivision]
                       objectForKey:@"Tees"] objectAtIndex:pickedTees]
                     objectForKey:@"Par"]intValue];
@@ -300,7 +307,6 @@ NSString *revertCourseName; // keep name for delete or cancel
                    // setObjectForKey:@"Par"]intValue];
     
     NSLog(@"---+++ Results to save: \n%@ \n Division: %lu %@\n Tees: %lu %@\n Slope: %lu \n NZCR: %.1f \n Par: %i",editedCourseName, (unsigned long)pickedCourseDivision, pickedDivisionTitle, (unsigned long)pickedTees, pickedTeesName, (unsigned long)pickedSlope, NZCRfloat, pickedPar);
-    
     [[[[[appCDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedCourseDivision]
         objectForKey:@"Tees"] objectAtIndex:pickedTees]
         setObject:[NSNumber numberWithInt:(int)pickedSlope] forKey:@"Slope"];

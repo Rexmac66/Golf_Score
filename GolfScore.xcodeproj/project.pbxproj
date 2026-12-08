@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -214,10 +214,10 @@
 		CD6A22ED15AA9E76000F878C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1220;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					CD6A22F515AA9E76000F878C = {
-						DevelopmentTeam = 8SZRVZ76E9;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
 								enabled = 1;
@@ -418,12 +418,12 @@
 		CD6A231515AA9E76000F878C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 8SZRVZ76E9;
+				DEVELOPMENT_TEAM = GENB3F97UJ;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "GolfScore/GolfScore-Prefix.pch";
 				INFOPLIST_FILE = "GolfScore/GolfScore-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Click-Suite.GolfScore";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = IPSL.GolfScore;
 				PRODUCT_NAME = GolfScore;
 				WRAPPER_EXTENSION = app;
 			};
@@ -432,12 +432,12 @@
 		CD6A231615AA9E76000F878C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 8SZRVZ76E9;
+				DEVELOPMENT_TEAM = GENB3F97UJ;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "GolfScore/GolfScore-Prefix.pch";
 				INFOPLIST_FILE = "GolfScore/GolfScore-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Click-Suite.GolfScore";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = IPSL.GolfScore;
 				PRODUCT_NAME = GolfScore;
 				WRAPPER_EXTENSION = app;
 			};

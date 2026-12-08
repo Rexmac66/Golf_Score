@@ -105,7 +105,7 @@ NSArray *teeColors;
 {
     NSString *parString = [parNumIn stringValue];
     NSString *strokeString = [strokeNumIn stringValue];
-    [whiteStrokeNumber setTitle:[NSString stringWithFormat:@" Stroke:%@ Par:%@",strokeString, parString  ] forState:UIControlStateNormal];
+    [whiteStrokeNumber setTitle:[NSString stringWithFormat:@" Par:%@ Stroke:%@", parString, strokeString  ] forState:UIControlStateNormal];
 
 }
 
@@ -518,6 +518,7 @@ NSArray *teeColors;
                      }];
     FrontTopConstraint.constant = slideValue;
     FrontBottomConstraint.constant = slideValue;
+    [self colorForTeesBorder];
    // sliderTimer = [NSTimer scheduledTimerWithTimeInterval:3.0 target:self selector:@selector(timerClearingAction) userInfo:nil repeats:NO];
 }
 
@@ -747,7 +748,7 @@ NSArray *teeColors;
     // Fill the label text here
     switch (pickerView.tag) {
         case 0:
-            tView.font = [UIFont boldSystemFontOfSize:50.0];
+            tView.font = [UIFont boldSystemFontOfSize:45.0];
             tView.text = [NSString stringWithFormat:@" #%i",(int)row+1 ];
             break;
         case 1:
@@ -805,6 +806,8 @@ NSArray *teeColors;
     [playersGame setObject:refreshDivision forKey:@"Division"];
     NSNumber *refreshHandicap = [[appDelegate.playersArray objectAtIndex:playerPointer]objectForKey:@"Handicap"];
     [playersGame setObject:refreshHandicap forKey:@"Handicap"];
+    NSNumber *refreshTees  = [[appDelegate.playersArray objectAtIndex:playerPointer]objectForKey:@"Tees"];  // FIX loss of Tees
+    [playersGame setObject:refreshTees forKey:@"Tees"];
     
    // NSLog(@"---+++ Refresh Player %i, pointer %i %@", playerNumber, playerPointer, refreshName );
    // NSLog(@"---+++ Game:\n %@", playersGame);
@@ -964,7 +967,7 @@ NSArray *teeColors;
                                                           blue:[[colors objectAtIndex:2]floatValue]
                                                          alpha:1.0].CGColor;
 
-
+           // NSLog(@"---+++ Player 0 Tee colour %@", whiteStrokeNumber.layer.borderColor);
             break;
         case 1:
             scoreBox.layer.borderColor = [UIColor orangeColor].CGColor;
@@ -1069,6 +1072,135 @@ NSArray *teeColors;
    // AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
    // NSLog(@"---+++ Bingo View! %@", [[[appDelegate.courseData objectForKey:@"Holes"]objectAtIndex:viewHoleNumber]objectForKey:@"Title"]);
     //and then access the variable by appDelegate.variable
+}
+
+-(void)colorForTeesBorder
+{
+    NSArray *colors;
+    
+    parStrokeOverlay.hidden = YES;
+    switch (playerNumber) {
+        case 0:
+            scoreBox.layer.borderColor = [UIColor redColor].CGColor;
+            decrementBox.layer.borderColor = [UIColor redColor].CGColor;
+            nextBox.layer.borderColor = [UIColor redColor].CGColor;
+            puttBox.layer.borderColor = [UIColor redColor].CGColor;
+            penaltyBox.layer.borderColor = [UIColor redColor].CGColor;
+            pinDistance.layer.borderColor = [UIColor redColor].CGColor;
+            previousDistance.layer.borderColor = [UIColor redColor].CGColor;
+           //int colorNumber = [game] [ playersGame objectForKey:@"Divisions"][playersGame objectForKey:@"Tees"]integerValue]
+
+            colors = [[[[[appDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
+                                                                objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
+                                                                objectForKey:@"TeeColor"];
+            whiteStrokeNumber.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                                  green:[[colors objectAtIndex:1]floatValue]
+                                                                   blue:[[colors objectAtIndex:2]floatValue]
+                                                                  alpha:1.0].CGColor;
+            handicap.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                         green:[[colors objectAtIndex:1]floatValue]
+                                                          blue:[[colors objectAtIndex:2]floatValue]
+                                                         alpha:1.0].CGColor;
+           // NSLog(@"---+++ 0 Players Game: %@", playersGame);
+            break;
+        case 1:
+            scoreBox.layer.borderColor = [UIColor orangeColor].CGColor;
+            decrementBox.layer.borderColor = [UIColor orangeColor].CGColor;
+            nextBox.layer.borderColor = [UIColor orangeColor].CGColor;
+            puttBox.layer.borderColor = [UIColor orangeColor].CGColor;
+            penaltyBox.layer.borderColor = [UIColor orangeColor].CGColor;
+            pinDistance.layer.borderColor = [UIColor orangeColor].CGColor;
+            previousDistance.layer.borderColor = [UIColor orangeColor].CGColor;
+            
+            colors = [[[[[appDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
+                              objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
+                            objectForKey:@"TeeColor"];
+            whiteStrokeNumber.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                                  green:[[colors objectAtIndex:1]floatValue]
+                                                                   blue:[[colors objectAtIndex:2]floatValue]
+                                                                  alpha:1.0].CGColor;
+            handicap.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                         green:[[colors objectAtIndex:1]floatValue]
+                                                          blue:[[colors objectAtIndex:2]floatValue]
+                                                         alpha:1.0].CGColor;
+            
+           // NSLog(@"---+++ 1 Players Game: %@", playersGame);
+           // NSLog(@"---+++ 1 Player %@ Tees %@", [playersGame objectForKey:@"Name" ], [playersGame objectForKey:@"Tees"]);
+            
+            break;
+        case 2:
+            scoreBox.layer.borderColor = [UIColor yellowColor].CGColor;
+            decrementBox.layer.borderColor = [UIColor yellowColor].CGColor;
+            nextBox.layer.borderColor = [UIColor yellowColor].CGColor;
+            puttBox.layer.borderColor = [UIColor yellowColor].CGColor;
+            penaltyBox.layer.borderColor = [UIColor yellowColor].CGColor;
+            pinDistance.layer.borderColor = [UIColor yellowColor].CGColor;
+            previousDistance.layer.borderColor = [UIColor yellowColor].CGColor;
+            
+            colors = [[[[[appDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
+                              objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
+                            objectForKey:@"TeeColor"];
+            whiteStrokeNumber.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                                  green:[[colors objectAtIndex:1]floatValue]
+                                                                   blue:[[colors objectAtIndex:2]floatValue]
+                                                                  alpha:1.0].CGColor;
+            handicap.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                         green:[[colors objectAtIndex:1]floatValue]
+                                                          blue:[[colors objectAtIndex:2]floatValue]
+                                                         alpha:1.0].CGColor;
+            
+            
+            break;
+        case 3:
+            scoreBox.layer.borderColor = [UIColor greenColor].CGColor;
+            decrementBox.layer.borderColor = [UIColor greenColor].CGColor;
+            nextBox.layer.borderColor = [UIColor greenColor].CGColor;
+            puttBox.layer.borderColor = [UIColor greenColor].CGColor;
+            penaltyBox.layer.borderColor = [UIColor greenColor].CGColor;
+            pinDistance.layer.borderColor = [UIColor greenColor].CGColor;
+            previousDistance.layer.borderColor = [UIColor greenColor].CGColor;
+            
+            colors = [[[[[appDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
+                              objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
+                            objectForKey:@"TeeColor"];
+            whiteStrokeNumber.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                                  green:[[colors objectAtIndex:1]floatValue]
+                                                                   blue:[[colors objectAtIndex:2]floatValue]
+                                                                  alpha:1.0].CGColor;
+            handicap.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                         green:[[colors objectAtIndex:1]floatValue]
+                                                          blue:[[colors objectAtIndex:2]floatValue]
+                                                         alpha:1.0].CGColor;
+
+            
+            break;
+        case 4:
+            scoreBox.layer.borderColor = [UIColor blueColor].CGColor;
+            decrementBox.layer.borderColor = [UIColor blueColor].CGColor;
+            nextBox.layer.borderColor = [UIColor blueColor].CGColor;
+            puttBox.layer.borderColor = [UIColor blueColor].CGColor;
+            penaltyBox.layer.borderColor = [UIColor blueColor].CGColor;
+            pinDistance.layer.borderColor = [UIColor blueColor].CGColor;
+            previousDistance.layer.borderColor = [UIColor blueColor].CGColor;
+            
+            colors = [[[[[appDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
+                              objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
+                            objectForKey:@"TeeColor"];
+            whiteStrokeNumber.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                                  green:[[colors objectAtIndex:1]floatValue]
+                                                                   blue:[[colors objectAtIndex:2]floatValue]
+                                                                  alpha:1.0].CGColor;
+            handicap.layer.borderColor = [UIColor colorWithRed:[[colors objectAtIndex:0]floatValue]
+                                                         green:[[colors objectAtIndex:1]floatValue]
+                                                          blue:[[colors objectAtIndex:2]floatValue]
+                                                         alpha:1.0].CGColor;
+            
+            
+            break;
+        default:
+            break;
+    }
+
 }
 
 -(void)viewWillDisappear:(BOOL)animated

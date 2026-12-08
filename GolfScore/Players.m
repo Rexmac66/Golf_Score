@@ -31,10 +31,10 @@ NSUInteger editPlayer;
 
 - (IBAction)newPlayer:(id)sender
 {
-  //  NSLog(@"---+++ New player");
+    NSLog(@"---+++ New player added");
     NSString *path = [[NSBundle mainBundle] pathForResource:@"OnePlayer" ofType:@"plist"];
     NSMutableDictionary *onePlayer = [NSMutableDictionary dictionaryWithContentsOfFile:path];
-    editPlayer = appPDelegate.playersArray.count; // the last one
+    editPlayer = appPDelegate.playersArray.count; // new player is the last one
     [appPDelegate.playersArray addObject:onePlayer];
     [playersTable reloadData];
     [self editPlayer];
@@ -196,7 +196,7 @@ NSUInteger editPlayer;
                          [self->handicapDecimalPicker selectRow:handicapFraction inComponent:0 animated:YES];
                          [self->teesPicker selectRow:pickedPlayerTees inComponent:0 animated:YES];       // only tees Index 0 currently
                      }];
-   // NSLog(@"---+++ Edit player %@",[appPDelegate.playersArray objectAtIndex:editPlayer] );
+   // NSLog(@"---+++ Edit player: #%lu \n %@", editPlayer, [appPDelegate.playersArray objectAtIndex:editPlayer] );
     pickedDivision =  [[[appPDelegate.playersArray objectAtIndex:editPlayer]objectForKey: @"Division"]intValue];
     pickedHandicap = [[[appPDelegate.playersArray objectAtIndex:editPlayer]objectForKey:@"Handicap"]floatValue];
    // if more than tees for this course, set to zero
@@ -262,7 +262,8 @@ NSUInteger editPlayer;
         case 2:     // decimal of handicap
             return 10;
             break;
-        case 3:     // Tees  // this will be for the Current Course
+        case 3:     // Tees for the Current Course / Division
+            NSLog(@"---+++ Tees for division %lu", (unsigned long)[[[[appPDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedDivision]objectForKey:@"Tees"]count]);
            return [[[[appPDelegate.courseData objectForKey:@"Divisions"] objectAtIndex:pickedDivision]
                    objectForKey:@"Tees"]count];
             break;
@@ -380,9 +381,11 @@ NSUInteger editPlayer;
     [[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:[NSNumber numberWithInteger:pickedDivision] forKey:@"Division"];
     [[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:[NSNumber numberWithFloat:pickedHandicap] forKey:@"Handicap"];
     //[[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:[NSNumber numberWithInt:pickedPlayerTees] forKey:@"Tees"];
-    [[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:[NSNumber numberWithInt:(int)pickedPlayerTees] forKey:@"Tees"];    if (editedName.length == 0) editedName = @"??";
+    // NSLog(@"---+++ setting Tees: %d", (int)pickedPlayerTees);
+    [[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:[NSNumber numberWithInt:(int)pickedPlayerTees] forKey:@"Tees"];
+    if (editedName.length == 0) editedName = @"??";
     [[appPDelegate.playersArray objectAtIndex:editPlayer]setObject:editedName forKey:@"Name"];
-    NSLog(@"---+++ Player Data: %@", [appPDelegate.playersArray objectAtIndex:editPlayer]);
+    // NSLog(@"---+++ Player Data: %@", [appPDelegate.playersArray objectAtIndex:editPlayer]);
     [playersTable reloadData];
     playersTable.userInteractionEnabled = YES;
     playersTable.alpha = 1.0;

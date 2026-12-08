@@ -231,12 +231,15 @@ CLLocation *zeroLocation;
     // exists = NO;  // reload the plist
     if (exists) {
         playersArray = [NSMutableArray arrayWithContentsOfFile:filePath];
-        // NSLog(@"---+++ Got players list:\n%@", playersArray);
         NSLog(@"---+++ Got %lu players", (unsigned long)playersArray.count);
+        for (int pointer = 0; pointer < playersArray.count; pointer++) {
+            NSString *playerName = [[playersArray objectAtIndex:pointer]objectForKey:@"Name"];
+            NSLog(@"---+++   %@", playerName);
+        }
     } else {
         NSString *path = [[NSBundle mainBundle] pathForResource:@"Players" ofType:@"plist"];
         playersArray = [NSMutableArray arrayWithContentsOfFile:path];
-      //  NSLog(@"---+++ Copy the players plist");
+        NSLog(@"---+++ Copy the players plist");
         [playersArray writeToFile:filePath atomically:NO];
         for (int pointer = 0; pointer < playersArray.count; pointer++) {
             NSString *playerName = [[playersArray objectAtIndex:pointer]objectForKey:@"Name"];
@@ -252,6 +255,7 @@ CLLocation *zeroLocation;
 
 -(void)sortPlayersArray           // Alphabetised Name sort
 {
+   // NSLog(@"---+++ Before Sorting players list:\n%@", playersArray);
     NSMutableArray *activePlayerNames = [NSMutableArray new];  // collect all the names
     [activePlayerNames addObject:[viewController1.playersGame objectForKey:@"Name"]];
     [activePlayerNames addObject:[viewController2.playersGame objectForKey:@"Name"]];
@@ -264,7 +268,7 @@ CLLocation *zeroLocation;
     NSArray *sortDescriptors = [NSArray arrayWithObject:sortByName];
     NSArray *sortedArray = [playersArray sortedArrayUsingDescriptors:sortDescriptors];
     playersArray = [[NSMutableArray alloc]initWithArray:sortedArray];
-    // NSLog(@"---+++ Sorted players list:\n%@", playersArray);
+   // NSLog(@"---+++ Sorted players list:\n%@", playersArray);
     // Now, point the view controllers to the new index of the names at changed index
     for (int view = 0; view < 4; view++) {
         NSString *theName = [activePlayerNames objectAtIndex:view];
@@ -323,7 +327,7 @@ CLLocation *zeroLocation;
     float slope = [[[[[[courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
                     objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
                     objectForKey:@"Slope"]floatValue];
-    // -- New NZ course rating handicap
+    // -- New NZ course rating --
     float courseRating = [[[[[[courseData objectForKey:@"Divisions"] objectAtIndex:[[playersGame objectForKey:@"Division"]intValue]]
                     objectForKey:@"Tees"] objectAtIndex:[[playersGame objectForKey:@"Tees"]intValue]]
                     objectForKey:@"NZCR"]floatValue];
@@ -343,15 +347,16 @@ CLLocation *zeroLocation;
         [self writeCurrentCourse];
         NSLog(@"---+++ Writed Course Data: %@", [courseData objectForKey:@"Divisions"]);
     }
-    float handicapDelta = coursePar - courseRating;
-    NSLog(@"---+++ Par %f Delta: %f", coursePar, handicapDelta);
-    float courseHandicap = roundf((playersHandicapIndex * (slope/113.0) - handicapDelta) * 1.0 ) / 1.0;
+    float handicapDelta = courseRating - coursePar;
+    // NSLog(@"---+++ Par %f Delta: %f", coursePar, handicapDelta);
+    float courseHandicap = roundf((playersHandicapIndex * (slope/113.0) + handicapDelta) * 1.0 ) / 1.0;
     // float courseHandicap = playersHandicapIndex * (slope/113.0) - handicapDelta;
     int playerPointer = [[playersGame objectForKey:@"PlayerPointer"]intValue];
+    int teesIndex = [[ playersGame objectForKey:@"Tees"]intValue];
     NSString *playerName = [[playersArray objectAtIndex:playerPointer]objectForKey:@"Name"];
     if (holeNumber == 0) {
-        NSLog(@"---+++ Player:%i %@ Pointer:%i H/CIndex:%.1f CourseH/C:%.0f  Slope:%.1f  NZCR:%.1f ", playerNumber, playerName, playerPointer, playersHandicapIndex, courseHandicap, slope, courseRating );
-       // NSLog(@"---+++ Player:%@", playersGame);
+       NSLog(@"---+++ Player:%i '%@' Pointer:%i H/CIndex:%.1f CourseH/C:%.0f  Slope:%.1f  NZCR:%.1f  Tees:%i", playerNumber, playerName, playerPointer, playersHandicapIndex, courseHandicap, slope, courseRating, teesIndex );
+       // NSLog(@"---+++ Players Game:%@", playersGame);
     }
     float courseHandicapInt  =  floorf(courseHandicap /18.0);
     float handicapModulo = fmodf(courseHandicap, 18.0);
@@ -597,23 +602,65 @@ CLLocation *zeroLocation;
     NSLog(@"---+++ Change course to: %@", courseName);
     [self getCourse:courseName];
     NSLog(@"---+++ Got course data: %@", [courseData objectForKey:@"Name"]);
+   //  NSLog(@"---+++ Course Data: %@", courseData); // [playersGame objectForKey:@"Tees"]intValue]
+   // NSLog(@"---+++ Players Game: %@", viewController1.playersGame);
+   // NSLog(@"---+++ Players Division: %@", [viewController1.playersGame objectForKey:@"Division"]);
+    NSInteger playersDivision = [[viewController1.playersGame objectForKey:@"Division"]intValue];
+    NSInteger playersCurrentTees = [[viewController1.playersGame objectForKey:@"Tees" ]intValue];
+    // [[[[courseData objectForKey:@"Divisions"]objectAtIndex:playersDivision]objectForKey:@"Tees"]count];
+    NSInteger teesInGameForDivision = [[[[courseData objectForKey:@"Divisions"]objectAtIndex:playersDivision]objectForKey:@"Tees"]count];
+    teesInGameForDivision = teesInGameForDivision - 1 ;
+   // NSLog(@"---+++ player:1 division %li tees %li Game Tees %li", playersDivision, playersCurrentTees, teesInGameForDivision );
+    if (playersCurrentTees > teesInGameForDivision)
+    {
+        [viewController1.playersGame setObject:[NSNumber numberWithInt:0] forKey:@"Tees"];
+    }
+    playersDivision = [[viewController2.playersGame objectForKey:@"Division"]intValue];
+    playersCurrentTees = [[viewController2.playersGame objectForKey:@"Tees" ]intValue];
+    teesInGameForDivision = [[[[courseData objectForKey:@"Divisions"]objectAtIndex:playersDivision]objectForKey:@"Tees"]count];
+    teesInGameForDivision = teesInGameForDivision - 1 ;
+    // NSLog(@"---+++ player:2 division %li tees %li Game Tees %li", playersDivision, playersCurrentTees, teesInGameForDivision );
+    if (playersCurrentTees > teesInGameForDivision)
+    {
+        [viewController2.playersGame setObject:[NSNumber numberWithInt:0] forKey:@"Tees"];
+    }
+    playersDivision = [[viewController3.playersGame objectForKey:@"Division"]intValue];
+    playersCurrentTees = [[viewController3.playersGame objectForKey:@"Tees" ]intValue];
+    teesInGameForDivision = [[[[courseData objectForKey:@"Divisions"]objectAtIndex:playersDivision]objectForKey:@"Tees"]count];
+    teesInGameForDivision = teesInGameForDivision - 1 ;
+    // NSLog(@"---+++ player:3 division %li tees %li Game Tees %li", playersDivision, playersCurrentTees, teesInGameForDivision );
+    if (playersCurrentTees > teesInGameForDivision)
+    {
+        [viewController2.playersGame setObject:[NSNumber numberWithInt:0] forKey:@"Tees"];
+    }
+    playersDivision = [[viewController4.playersGame objectForKey:@"Division"]intValue];
+    playersCurrentTees = [[viewController4.playersGame objectForKey:@"Tees" ]intValue];
+    teesInGameForDivision = [[[[courseData objectForKey:@"Divisions"]objectAtIndex:playersDivision]objectForKey:@"Tees"]count];
+    teesInGameForDivision = teesInGameForDivision - 1 ;
+    // NSLog(@"---+++ player:4 division %li tees count %li Game Tees %li", playersDivision, playersCurrentTees, teesInGameForDivision );
+    if (playersCurrentTees > teesInGameForDivision)
+    {
+        [viewController2.playersGame setObject:[NSNumber numberWithInt:0] forKey:@"Tees"];
+    }
+    
     [self setCustomHole:0];
     [UIView transitionFromView:courses.view toView: [viewControllerViews objectAtIndex:currentplayerNumber]
                       duration:1.0
                        options:UIViewAnimationOptionTransitionCurlDown
                     completion:NULL];
+    NSLog(@"---+++ Course changed");
 }
 
 -(void)reloadPlayerView:(int)viewNumber :(int)selectedPlayer // index of player in PlayersArray
 {
-    // NSLog(@"---+++ Current view:%i selected Player:%i",currentplayerNumber, selectedPlayer );
+     NSLog(@"---+++ Current view:%i selected Player:%i",currentplayerNumber, selectedPlayer );
     if (selectedPlayer >= 0 ){        // -1 no Players selected, just refresh all
         switch (viewNumber) {
             case 0:
                [[[userData objectForKey:@"Game"]objectAtIndex:0]setObject:[NSNumber numberWithInt:selectedPlayer] forKey:@"PlayerPointer"];  // saves pointer to Player in PLayersArray
                 viewController1.playersGame = [[userData objectForKey:@"Game"]objectAtIndex:0];
                 [viewController1 refreshPlayer];
-               // NSLog(@"---+++ Users Data 0 %@", [[userData objectForKey:@"Game"]objectAtIndex:0]);
+               // NSLog(@"---+++ User 0 GameData %@", [[userData objectForKey:@"Game"]objectAtIndex:0]);
                 break;
             case 1:
                [[[userData objectForKey:@"Game"]objectAtIndex:1]setObject:[NSNumber numberWithInt:selectedPlayer] forKey:@"PlayerPointer"];
@@ -827,13 +874,13 @@ CLLocation *zeroLocation;
 -(void)setCustomHole:(int)newHoleNumber
 {
     currentHoleNumber = newHoleNumber;
-      //  NSLog(@"---+++ Hello 1");
+       // NSLog(@"---+++ Hello 1 %i", newHoleNumber);
     [self setHoleNumbersForAllViews];
-      //  NSLog(@"---+++ Hello 2");
+       // NSLog(@"---+++ Hello 2");
     [self setHoleLocationForAllViews];
-      //  NSLog(@"---+++ Hello 3");
+       // NSLog(@"---+++ Hello 3");
     [self updateLocationForAllViews:zeroLocation];
-      //  NSLog(@"---+++ Hello 4");
+       // NSLog(@"---+++ Hello 4");
 }
 
 -(void)saveScoreTime
@@ -1138,7 +1185,7 @@ CLLocation *zeroLocation;
 {
     courseNames = [[NSMutableArray alloc]init];
     NSFileManager *fManager = [NSFileManager defaultManager];
-   // NSLog(@"---+++ Documents Path: %@", NSHomeDirectory());
+    NSLog(@"---+++ Documents Path: %@", NSHomeDirectory());
     NSArray *contents = [fManager contentsOfDirectoryAtPath:[NSHomeDirectory() stringByAppendingPathComponent:@"Documents"] error:nil];
     // >>> this section here adds all files with the chosen extension to an array
     NSString *item;

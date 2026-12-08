@@ -1,4 +1,5 @@
 {
+  "Version" : 2.1000000000000001,
   "Holes" : [
     {
       "Number" : 1,
@@ -7,6 +8,11 @@
       "Lat" : -41.231405000000002,
       "Divisions" : [
         [
+          {
+            "Par" : 5,
+            "Length" : 422,
+            "Stroke" : 13
+          },
           {
             "Par" : 5,
             "Length" : 422,
@@ -22,7 +28,7 @@
           {
             "Par" : 5,
             "Length" : 421,
-            "Stroke" : 5
+            "Stroke" : 13
           }
         ]
       ]
@@ -34,6 +40,11 @@
       "Lat" : -41.228718000000001,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 479,
+            "Stroke" : 3
+          },
           {
             "Par" : 5,
             "Length" : 479,
@@ -49,7 +60,7 @@
           {
             "Par" : 5,
             "Length" : 408,
-            "Stroke" : 11
+            "Stroke" : 5
           }
         ]
       ]
@@ -61,6 +72,11 @@
       "Lat" : -41.226906,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 343,
+            "Stroke" : 1
+          },
           {
             "Par" : 4,
             "Length" : 343,
@@ -76,7 +92,7 @@
           {
             "Par" : 4,
             "Length" : 340,
-            "Stroke" : 1
+            "Stroke" : 3
           }
         ]
       ]
@@ -88,6 +104,11 @@
       "Lat" : -41.228881999999999,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 318,
+            "Stroke" : 18
+          },
           {
             "Par" : 4,
             "Length" : 318,
@@ -103,7 +124,7 @@
           {
             "Par" : 4,
             "Length" : 244,
-            "Stroke" : 15
+            "Stroke" : 11
           }
         ]
       ]
@@ -115,6 +136,11 @@
       "Lat" : -41.230930999999998,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 340,
+            "Stroke" : 11
+          },
           {
             "Par" : 4,
             "Length" : 340,
@@ -130,7 +156,7 @@
           {
             "Par" : 4,
             "Length" : 244,
-            "Stroke" : 15
+            "Stroke" : 1
           }
         ]
       ]
@@ -146,6 +172,11 @@
             "Par" : 3,
             "Length" : 113,
             "Stroke" : 17
+          },
+          {
+            "Par" : 3,
+            "Length" : 113,
+            "Stroke" : 17
           }
         ],
         [
@@ -157,7 +188,7 @@
           {
             "Par" : 3,
             "Length" : 113,
-            "Stroke" : 18
+            "Stroke" : 17
           }
         ]
       ]
@@ -169,6 +200,11 @@
       "Lat" : -41.228855000000003,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 308,
+            "Stroke" : 7
+          },
           {
             "Par" : 4,
             "Length" : 308,
@@ -184,7 +220,7 @@
           {
             "Par" : 4,
             "Length" : 304,
-            "Stroke" : 6
+            "Stroke" : 9
           }
         ]
       ]
@@ -200,6 +236,11 @@
             "Par" : 3,
             "Length" : 118,
             "Stroke" : 15
+          },
+          {
+            "Par" : 3,
+            "Length" : 118,
+            "Stroke" : 15
           }
         ],
         [
@@ -211,7 +252,7 @@
           {
             "Par" : 3,
             "Length" : 119,
-            "Stroke" : 17
+            "Stroke" : 15
           }
         ]
       ]
@@ -223,6 +264,11 @@
       "Lat" : -41.225684000000001,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 330,
+            "Stroke" : 5
+          },
           {
             "Par" : 4,
             "Length" : 330,
@@ -238,7 +284,7 @@
           {
             "Par" : 4,
             "Length" : 321,
-            "Stroke" : 3
+            "Stroke" : 7
           }
         ]
       ]
@@ -254,6 +300,11 @@
             "Par" : 4,
             "Length" : 326,
             "Stroke" : 4
+          },
+          {
+            "Par" : 4,
+            "Length" : 326,
+            "Stroke" : 4
           }
         ],
         [
@@ -265,7 +316,7 @@
           {
             "Par" : 4,
             "Length" : 314,
-            "Stroke" : 2
+            "Stroke" : 4
           }
         ]
       ]
@@ -277,6 +328,11 @@
       "Lat" : -41.225338000000001,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 393,
+            "Stroke" : 8
+          },
           {
             "Par" : 5,
             "Length" : 393,
@@ -292,7 +348,7 @@
           {
             "Par" : 5,
             "Length" : 369,
-            "Stroke" : 10
+            "Stroke" : 18
           }
         ]
       ]
@@ -304,6 +360,11 @@
       "Lat" : -41.22587,
       "Divisions" : [
         [
+          {
+            "Par" : 3,
+            "Length" : 187,
+            "Stroke" : 14
+          },
           {
             "Par" : 3,
             "Length" : 187,
@@ -319,7 +380,7 @@
           {
             "Par" : 3,
             "Length" : 142,
-            "Stroke" : 14
+            "Stroke" : 2
           }
         ]
       ]
@@ -334,6 +395,11 @@
           {
             "Par" : 4,
             "Length" : 344,
+            "Stroke" : 9
+          },
+          {
+            "Par" : 4,
+            "Length" : 344,
             "Stroke" : 8
           }
         ],
@@ -344,9 +410,9 @@
             "Stroke" : 9
           },
           {
-            "Par" : 5,
+            "Par" : 4,
             "Length" : 422,
-            "Stroke" : 13
+            "Stroke" : 8
           }
         ]
       ]
@@ -362,6 +428,11 @@
             "Par" : 4,
             "Length" : 285,
             "Stroke" : 10
+          },
+          {
+            "Par" : 4,
+            "Length" : 285,
+            "Stroke" : 10
           }
         ],
         [
@@ -373,7 +444,7 @@
           {
             "Par" : 4,
             "Length" : 285,
-            "Stroke" : 4
+            "Stroke" : 10
           }
         ]
       ]
@@ -385,6 +456,11 @@
       "Lat" : -41.229011999999997,
       "Divisions" : [
         [
+          {
+            "Par" : 4,
+            "Length" : 294,
+            "Stroke" : 12
+          },
           {
             "Par" : 4,
             "Length" : 294,
@@ -416,6 +492,11 @@
             "Par" : 3,
             "Length" : 139,
             "Stroke" : 16
+          },
+          {
+            "Par" : 3,
+            "Length" : 139,
+            "Stroke" : 16
           }
         ],
         [
@@ -440,6 +521,11 @@
       "Divisions" : [
         [
           {
+            "Par" : 4,
+            "Length" : 438,
+            "Stroke" : 2
+          },
+          {
             "Par" : 5,
             "Length" : 438,
             "Stroke" : 14
@@ -454,7 +540,7 @@
           {
             "Par" : 5,
             "Length" : 422,
-            "Stroke" : 13
+            "Stroke" : 14
           }
         ]
       ]
@@ -470,6 +556,11 @@
             "Par" : 4,
             "Length" : 369,
             "Stroke" : 6
+          },
+          {
+            "Par" : 4,
+            "Length" : 369,
+            "Stroke" : 6
           }
         ],
         [
@@ -479,9 +570,9 @@
             "Stroke" : 13
           },
           {
-            "Par" : 5,
+            "Par" : 4,
             "Length" : 368,
-            "Stroke" : 13
+            "Stroke" : 6
           }
         ]
       ]
@@ -493,8 +584,19 @@
       "Title" : "Men",
       "Tees" : [
         {
-          "Slope" : 113,
-          "NZCR" : 69.300003051757812,
+          "Slope" : 111,
+          "NZCR" : 67,
+          "TeeColor" : [
+            1,
+            1,
+            0
+          ],
+          "Title" : "Yellow",
+          "Par" : 69
+        },
+        {
+          "Slope" : 119,
+          "NZCR" : 69.199996948242188,
           "TeeColor" : [
             1,
             1,
@@ -509,8 +611,8 @@
       "Title" : "Women",
       "Tees" : [
         {
-          "Slope" : 120,
-          "NZCR" : 72.199996948242188,
+          "Slope" : 123,
+          "NZCR" : 72.300003051757812,
           "TeeColor" : [
             1,
             1,
@@ -521,14 +623,14 @@
         },
         {
           "Slope" : 124,
-          "NZCR" : 75.199996948242188,
+          "NZCR" : 75.200000000000003,
           "TeeColor" : [
             1,
             1,
             1
           ],
           "Title" : "White",
-          "Par" : 74
+          "Par" : 73
         }
       ]
     }
